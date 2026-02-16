@@ -2,119 +2,71 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ثلاجة الأفكار الكونية - إبداع Gemini</title>
+    <title>موقع مالوش أي ستين لزمة - إبداع Gemini</title>
     <style>
-        :root {
-            --bg-color: #0d0d0d;
-            --fridge-color: #e0e0e0;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: #33ff00; /* لون أخضر زي شاشات الهاكرز القديمة */
-            font-family: 'Courier New', Courier, monospace;
+            background-color: #1a1a1a;
+            color: white;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             height: 100vh;
             margin: 0;
+            font-family: 'Comic Sans MS', cursive; /* أتفه خط في التاريخ */
             overflow: hidden;
+            transition: background 0.5s;
         }
 
-        h1 {
-            font-size: 1.5rem;
-            text-align: center;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px #ff0055;
-        }
-
-        /* تصميم الثلاجة العجيبة */
-        .fridge-container {
-            width: 150px;
-            height: 250px;
-            background-color: var(--fridge-color);
-            border-radius: 10px 10px 5px 5px;
-            position: relative;
+        #annoying-btn {
+            padding: 20px 40px;
+            font-size: 20px;
+            background-color: #ff0055;
+            color: white;
+            border: none;
+            border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.1s;
-            border: 4px solid #333;
-        }
-
-        .fridge-container:active {
-            transform: scale(0.95);
-        }
-
-        /* باب الثلاجة */
-        .fridge-door-handle {
-            width: 10px;
-            height: 60px;
-            background-color: #555;
             position: absolute;
-            right: 15px;
-            top: 100px;
-            border-radius: 5px;
+            transition: all 0.1s ease;
         }
 
-        /* منطقة خروج الأفكار */
-        #thought-bubble {
-            margin-top: 30px;
-            padding: 20px;
-            border: 2px dashed #33ff00;
-            max-width: 80%;
+        .status {
+            position: fixed;
+            top: 20px;
+            font-size: 1.2rem;
             text-align: center;
-            min-height: 50px;
-            font-weight: bold;
         }
 
         .credits {
             position: fixed;
             bottom: 10px;
-            font-size: 0.8rem;
-            color: #555;
+            color: #444;
         }
     </style>
 </head>
 <body>
 
-    <h1>ثلاجة الأفكار الكونية 🧊🧠</h1>
-    <p>اضغط على الثلاجة لتسمع وشوشة الكون...</p>
+    <div class="status">لو راجل دوس على الزرار ده.. ده أنا ههريك تكتكة 🙄</div>
 
-    <div class="fridge-container" onclick="generateStrangeThought()">
-        <div style="height: 35%; border-bottom: 3px solid #333;"></div> <div class="fridge-door-handle"></div>
-    </div>
+    <button id="annoying-btn" onmouseover="moveButton()" onclick="congratulate()">دوس هنا</button>
 
-    <div id="thought-bubble">... الثلاجة مقفولة حالياً ...</div>
-
-    <div class="credits">
-        هذا الكيان الرقمي تم اختراعه بواسطة: <b>Gemini AI</b> - لا تحاول فهمه.
-    </div>
+    <div class="credits">حقوق الهبد محفوظة لـ Gemini AI 🧠</div>
 
     <script>
-        const strangeThoughts = [
-            "هل تعلم أن الجوارب الفردية تذهب في رحلة حج لكوكب زحل؟ 🧦",
-            "النمل بيعتبرك ناطحة سحاب بتمشي وبتغني.. متخيبش ظنهم. 🐜",
-            "لو أكلت الساعة، هتكون بتضيع وقتك حرفياً. ⌚",
-            "البتنجان هو في الأصل بطيخ بس ملقاش حد يدعمه وهو صغير. 🍆",
-            "الجاذبية مجرد إشاعة، الأرض هي اللي متبتة فينا عشان خايفة تضيع. 🌍",
-            "كل مرة بترمق فيها المراية، نسخة تانية منك بترمقك وبتقول: 'يا واد يا جامد'. 😎",
-            "القطط بتخطط لغزو العالم، بس مستنية لما النت يقطع. 🐈‍⬛",
-            "الباب اللي مبيفتحش، غالباً هو شباك عامل نفسه تقيل. 🚪"
-        ];
+        function moveButton() {
+            const btn = document.getElementById('annoying-btn');
+            // بيحسب أماكن عشوائية بس يفضل جوه الشاشة
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
 
-        function generateStrangeThought() {
-            const bubble = document.getElementById('thought-bubble');
-            const randomThought = strangeThoughts[Math.floor(Math.random() * strangeThoughts.length)];
-            
-            // إضافة تأثير اهتزاز بسيط
-            bubble.style.color = "#ff0055";
-            bubble.innerText = "جاري استخراج فكرة عبثية...";
-            
-            setTimeout(() => {
-                bubble.style.color = "#33ff00";
-                bubble.innerText = randomThought;
-            }, 500);
+        function congratulate() {
+            // لو المستخدم كان سريع جداً وعرف يدوس
+            document.body.style.backgroundColor = "#ff69b4"; // بمبي مستفز
+            alert("ما خلاص يا عم مارسلينو قولتلك الزرار ملوش نفس يشتغل! روح ذاكر تجارة أحسن 🤣");
         }
     </script>
 </body>
