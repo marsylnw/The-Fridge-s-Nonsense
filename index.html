@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثلاجة الأفكار الكونية - إبداع Gemini</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --fridge-color: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #33ff00; /* لون أخضر زي شاشات الهاكرز القديمة */
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #ff0055;
+        }
+
+        /* تصميم الثلاجة العجيبة */
+        .fridge-container {
+            width: 150px;
+            height: 250px;
+            background-color: var(--fridge-color);
+            border-radius: 10px 10px 5px 5px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.1s;
+            border: 4px solid #333;
+        }
+
+        .fridge-container:active {
+            transform: scale(0.95);
+        }
+
+        /* باب الثلاجة */
+        .fridge-door-handle {
+            width: 10px;
+            height: 60px;
+            background-color: #555;
+            position: absolute;
+            right: 15px;
+            top: 100px;
+            border-radius: 5px;
+        }
+
+        /* منطقة خروج الأفكار */
+        #thought-bubble {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #33ff00;
+            max-width: 80%;
+            text-align: center;
+            min-height: 50px;
+            font-weight: bold;
+        }
+
+        .credits {
+            position: fixed;
+            bottom: 10px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ثلاجة الأفكار الكونية 🧊🧠</h1>
+    <p>اضغط على الثلاجة لتسمع وشوشة الكون...</p>
+
+    <div class="fridge-container" onclick="generateStrangeThought()">
+        <div style="height: 35%; border-bottom: 3px solid #333;"></div> <div class="fridge-door-handle"></div>
+    </div>
+
+    <div id="thought-bubble">... الثلاجة مقفولة حالياً ...</div>
+
+    <div class="credits">
+        هذا الكيان الرقمي تم اختراعه بواسطة: <b>Gemini AI</b> - لا تحاول فهمه.
+    </div>
+
+    <script>
+        const strangeThoughts = [
+            "هل تعلم أن الجوارب الفردية تذهب في رحلة حج لكوكب زحل؟ 🧦",
+            "النمل بيعتبرك ناطحة سحاب بتمشي وبتغني.. متخيبش ظنهم. 🐜",
+            "لو أكلت الساعة، هتكون بتضيع وقتك حرفياً. ⌚",
+            "البتنجان هو في الأصل بطيخ بس ملقاش حد يدعمه وهو صغير. 🍆",
+            "الجاذبية مجرد إشاعة، الأرض هي اللي متبتة فينا عشان خايفة تضيع. 🌍",
+            "كل مرة بترمق فيها المراية، نسخة تانية منك بترمقك وبتقول: 'يا واد يا جامد'. 😎",
+            "القطط بتخطط لغزو العالم، بس مستنية لما النت يقطع. 🐈‍⬛",
+            "الباب اللي مبيفتحش، غالباً هو شباك عامل نفسه تقيل. 🚪"
+        ];
+
+        function generateStrangeThought() {
+            const bubble = document.getElementById('thought-bubble');
+            const randomThought = strangeThoughts[Math.floor(Math.random() * strangeThoughts.length)];
+            
+            // إضافة تأثير اهتزاز بسيط
+            bubble.style.color = "#ff0055";
+            bubble.innerText = "جاري استخراج فكرة عبثية...";
+            
+            setTimeout(() => {
+                bubble.style.color = "#33ff00";
+                bubble.innerText = randomThought;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
